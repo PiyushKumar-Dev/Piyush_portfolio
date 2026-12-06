@@ -1,13 +1,22 @@
-import { ArrowUpRight, Wrench } from 'lucide-react'
+import { ArrowUpRight, Award, Wrench } from 'lucide-react'
 import type { Project } from '../data/profile'
 import { GitHubIcon } from './BrandIcons'
 
 export function ProjectCard({ p, flip }: { p: Project; flip?: boolean }) {
   return (
-    <article className="surface group grid overflow-hidden rounded-3xl transition-colors duration-300 hover:border-white/15 lg:grid-cols-2">
-      <div className={`flex flex-col gap-6 p-6 sm:p-9 ${flip ? 'lg:order-2' : ''}`}>
+    <article
+      className={`surface group grid overflow-hidden rounded-3xl transition-colors duration-300 hover:border-white/15 ${p.image ? 'lg:grid-cols-2' : ''}`}
+    >
+      <div className={`flex flex-col gap-6 p-6 sm:p-9 ${flip && p.image ? 'lg:order-2' : ''} ${p.image ? '' : 'max-w-3xl'}`}>
         <div>
-          <p className="text-xs text-lime">{p.label}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="text-xs text-lime">{p.label}</p>
+            {p.award && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-lime/30 bg-lime/[0.07] px-2.5 py-1 text-[11px] text-lime">
+                <Award size={12} aria-hidden /> {p.award}
+              </span>
+            )}
+          </div>
           <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-paper sm:text-3xl">{p.title}</h3>
           <p className="mt-3 text-pretty text-[15px] leading-relaxed text-mute">{p.problem}</p>
         </div>
@@ -70,13 +79,14 @@ export function ProjectCard({ p, flip }: { p: Project; flip?: boolean }) {
         </div>
       </div>
 
+      {p.image && p.imageSize && (
       <figure
         className={`relative flex flex-col justify-center border-t border-white/[0.06] bg-white/[0.015] p-4 sm:p-6 lg:border-l lg:border-t-0 ${flip ? 'lg:order-1 lg:border-l-0 lg:border-r' : ''}`}
       >
         <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900">
           <img
             src={p.image}
-            alt={p.imageAlt}
+            alt={p.imageAlt ?? ''}
             width={p.imageSize[0]}
             height={p.imageSize[1]}
             loading="lazy"
@@ -86,6 +96,7 @@ export function ProjectCard({ p, flip }: { p: Project; flip?: boolean }) {
         </div>
         <figcaption className="mt-2.5 text-xs text-faint">{p.imageNote}</figcaption>
       </figure>
+      )}
     </article>
   )
 }

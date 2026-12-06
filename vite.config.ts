@@ -19,7 +19,7 @@ function siteMeta(): Plugin {
         `<meta property="og:image" content="${img}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="Piyush Kumar — Software Engineer" />`,
+        `<meta property="og:image:alt" content="Piyush Kumar — Software Developer" />`,
         `<meta name="twitter:image" content="${img}" />`,
       ]
       if (site) tags.unshift(`<link rel="canonical" href="${site}/" />`, `<meta property="og:url" content="${site}/" />`)

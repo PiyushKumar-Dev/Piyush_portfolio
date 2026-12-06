@@ -1,13 +1,17 @@
+import groundTrackerImg from '../assets/projects/ground-tracker.webp'
+import wanderlustImg from '../assets/projects/wanderlust.webp'
+import gharkakhanaImg from '../assets/projects/gharkakhana.webp'
+
 // Single source of truth for all site content.
 // Project features are taken from each project's actual repository code.
 
 export const profile = {
   name: 'Piyush Kumar',
   initials: 'PK',
-  roles: ['Software Engineer', 'Full-Stack Developer', 'Problem Solver'],
+  roles: ['Software Developer', 'Full-Stack Developer', 'Problem Solver'],
   location: 'Bengaluru, India',
   availability: 'Open to Software Engineering Opportunities',
-  role: 'Software Engineer',
+  role: 'Software Developer',
   // One concrete sentence for the hero — no slogans.
   intro:
     'I build full-stack and real-time systems. As the sole intern on the project at ISRO, I built a vehicle tracking system that decodes live telemetry and maps it with no internet connection.',
@@ -61,10 +65,12 @@ export type Project = {
   github?: string
   demo?: string
   demoNote?: string
-  image: string // real screenshot in /public/projects
-  imageSize: [number, number]
-  imageAlt: string
-  imageNote: string // where the screenshot came from
+  award?: string
+  // Real screenshot (src/assets/projects). Optional: a project without one renders as a text card.
+  image?: string
+  imageSize?: [number, number]
+  imageAlt?: string
+  imageNote?: string // where the screenshot came from
 }
 
 export const projects: Project[] = [
@@ -83,7 +89,7 @@ export const projects: Project[] = [
       'MBTiles stores tile rows in TMS order while Leaflet requests XYZ, so the tile route flips the row (y → 2^z − 1 − y). Positions arrive as degrees + decimal minutes and are converted to decimal degrees before plotting.',
     stack: ['Python', 'Flask', 'SQLite / MBTiles', 'Leaflet.js', 'JavaScript'],
     github: 'https://github.com/PiyushKumar-Dev/Real-Time-Ground-Tracker',
-    image: './projects/ground-tracker.webp',
+    image: groundTrackerImg,
     imageSize: [1000, 625],
     imageAlt: 'Ground Tracker running: offline map of east Bengaluru with the vehicle marker and a live telemetry panel',
     imageNote: 'Screenshot of the repo running locally',
@@ -105,7 +111,7 @@ export const projects: Project[] = [
     github: 'https://github.com/PiyushKumar-Dev/WanderLust',
     demo: 'https://wander-lust-ryqx.onrender.com/listings',
     demoNote: 'Free hosting — first load can take ~20 s',
-    image: './projects/wanderlust.webp',
+    image: wanderlustImg,
     imageSize: [800, 290],
     imageAlt: 'Wanderlust listings page on the live Render deployment',
     imageNote: 'Screenshot of the live site',
@@ -122,23 +128,26 @@ export const projects: Project[] = [
     ],
     stack: ['React', 'Vite', 'Node.js', 'Express.js', 'MongoDB'],
     github: 'https://github.com/PiyushKumar-Dev/GharKaKhana',
-    image: './projects/gharkakhana.webp',
+    image: gharkakhanaImg,
     imageSize: [1200, 750],
     imageAlt: 'GharKaKhana sign-up section with the customer / cook toggle',
     imageNote: 'Screenshot of the repo running locally',
   },
+  {
+    id: 'uav-landing',
+    title: 'Autonomous UAV Landing in GPS-Denied Environments',
+    label: 'Team project · ML module',
+    award: '2nd Prize, Project Exhibition',
+    problem:
+      'Let a UAV find and land on a safe site without relying on GPS, using a RISC-V heterogeneous SoC with a custom hardware accelerator.',
+    built: [
+      'My part: trained a Random Forest classifier that flags unsafe landing regions (water, grass, glass) from RGB and depth-map data.',
+      'Fed the safe-region candidates to the team’s RTL back-projection and scoring pipeline, which produces real-time 2-D / 3-D landing coordinates.',
+      'Team of 4: teammates built the RISC-V SoC and the hardware accelerator.',
+    ],
+    stack: ['Python', 'Random Forest', 'RISC-V', 'RTL / FPGA'],
+  },
 ]
-
-// Team project without public code: shown as a short entry, not a full card.
-export const teamProject = {
-  title: 'Autonomous UAV Landing in GPS-Denied Environments',
-  award: '2nd Prize, Project Exhibition',
-  summary:
-    'A 4-member project: a RISC-V SoC with a custom hardware accelerator that lets a UAV find a safe landing site without GPS.',
-  myPart:
-    'The ML hazard filter — a Random Forest classifier that flags unsafe regions (water, grass, glass) from RGB and depth-map data and passes safe candidates to the RTL scoring pipeline.',
-  stack: ['Python', 'Random Forest', 'RISC-V', 'RTL / FPGA'],
-}
 
 export type SkillGroup = { title: string; icon: 'code' | 'server' | 'layout' | 'database'; items: string[] }
 

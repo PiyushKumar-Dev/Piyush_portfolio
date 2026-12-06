@@ -18,14 +18,14 @@ still works but prints a warning.
 - Competitive-programming numbers: the `cp` object in `profile.ts` (hero, stats and terminal read from it).
   Also update the same numbers in `index.html` (meta description) and `scripts/og-image.html`.
 - Résumé: `public/resume.pdf`
-- Project screenshots: `public/projects/*.webp` (real screenshots — see below)
+- Project screenshots: `src/assets/projects/*.webp` (imported, so every build includes them) (real screenshots — see below)
 
 ## Project screenshots
 - `ground-tracker.webp`: Real-Time-Ground-Tracker repo running locally (Flask app, after ~6 telemetry polls)
 - `gharkakhana.webp`: GharKaKhana client running locally (sign-up section)
 - `wanderlust.webp`: live site at wander-lust-ryqx.onrender.com/listings
 
-To replace one, save a new image with the same name and update `imageSize` in `profile.ts`.
+To replace one, save a new image with the same name in `src/assets/projects/` and update `imageSize` in `profile.ts`. A project without `image` renders as a text-only card.
 
 ## Social preview image
 `public/og.png` (1200×630) is rendered from `scripts/og-image.html`. To regenerate after editing it,

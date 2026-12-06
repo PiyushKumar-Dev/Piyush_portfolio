@@ -32,7 +32,7 @@ function run(cmd: string): { lines: Line[]; clear?: boolean } {
         ],
       }
     case 'whoami':
-      return { lines: [out(`${profile.name.toLowerCase()} — software engineer · ${profile.location}`)] }
+      return { lines: [out(`${profile.name.toLowerCase()} — software developer · ${profile.location}`)] }
     case 'experience':
     case 'ls experience':
       go('experience')
