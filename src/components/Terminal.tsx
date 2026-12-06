@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { experience, profile, projects } from '../data/profile'
+import { cp, experience, profile, projects } from '../data/profile'
 
 type Line = { kind: 'cmd' | 'out'; text: ReactNode }
 
@@ -46,7 +46,7 @@ function run(cmd: string): { lines: Line[]; clear?: boolean } {
       return { lines: [out('c++  javascript  python  node  express  react  mongodb  postgres  flask  docker')] }
     case 'stats':
       go('achievements')
-      return { lines: [out(<>leetcode {hi('560+')} solved · max rating {hi('1714')} · codechef {hi('2★')}</>)] }
+      return { lines: [out(<>leetcode {hi(`${cp.solved}+`)} solved · max rating {hi(String(cp.maxRating))} · codechef {hi(`${cp.codechefStars}★`)}</>)] }
     case 'contact':
       go('contact')
       return { lines: [out(profile.email)] }
@@ -75,7 +75,7 @@ const SCRIPT = ['whoami', 'experience --brief', 'stats']
 function scripted(cmd: string): Line[] {
   if (cmd === 'experience --brief')
     return [out(<>isro/ursc  {dim('sole intern · real-time vehicle tracking · Jul–Aug 2026')}</>)]
-  if (cmd === 'stats') return [out(<>leetcode {hi('560+')} solved · max rating {hi('1714')} · codechef {hi('2★')}</>)]
+  if (cmd === 'stats') return [out(<>leetcode {hi(`${cp.solved}+`)} solved · max rating {hi(String(cp.maxRating))} · codechef {hi(`${cp.codechefStars}★`)}</>)]
   return run(cmd).lines
 }
 

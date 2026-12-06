@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, MapPin } from 'lucide-react'
-import { profile } from '../data/profile'
+import { cp, profile } from '../data/profile'
 import { Button } from '../components/Button'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
 
@@ -21,8 +21,8 @@ function useIsDesktop() {
 
 const stats = [
   { k: 'Interned at', v: 'ISRO', s: 'U R Rao Satellite Centre' },
-  { k: 'LeetCode', v: '560+', s: 'problems solved' },
-  { k: 'Max rating', v: '1714', s: 'LeetCode contests' },
+  { k: 'LeetCode', v: `${cp.solved}+`, s: 'problems solved' },
+  { k: 'Max rating', v: String(cp.maxRating), s: 'LeetCode contests' },
 ]
 
 export function Hero() {

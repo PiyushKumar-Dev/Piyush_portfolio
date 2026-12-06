@@ -1,34 +1,48 @@
 # Piyush Kumar — Portfolio
 
-React + Vite + TypeScript + Tailwind CSS v4 + Motion + Lucide.
+React 19 + Vite + TypeScript + Tailwind CSS v4 + Lucide. No animation library: reveals are CSS +
+IntersectionObserver, and heavy extras (terminal, command palette, telemetry demo) are lazy-loaded.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # outputs dist/
+npm run dev                                   # http://localhost:5173
+SITE_URL=https://your-domain npm run build    # production build in dist/
 ```
 
-## Edit content
-All text, links and projects live in `src/data/profile.ts`. The resume served by the site is `public/resume.pdf`.
-Project feature lists were written from each repository's code.
+`SITE_URL` is needed for link previews: it adds the canonical URL, `og:url`, absolute
+`og:image`/`twitter:image`, `sitemap.xml` and a robots.txt that points to it. Without it the build
+still works but prints a warning.
 
-Extras: interactive hero terminal (`help`), command palette (Ctrl/⌘ K), editor status bar (desktop),
-live telemetry pipeline demo in Experience (`src/components/TelemetryDemo.tsx`).
+## Edit content
+- All text, links and projects: `src/data/profile.ts`
+- Competitive-programming numbers: the `cp` object in `profile.ts` (hero, stats and terminal read from it).
+  Also update the same numbers in `index.html` (meta description) and `scripts/og-image.html`.
+- Résumé: `public/resume.pdf`
+- Project screenshots: `public/projects/*.webp` (real screenshots — see below)
 
 ## Project screenshots
-Cards show illustrated previews built in code. To use real screenshots, put an image in `public/projects/`
-(e.g. `wanderlust.webp`, 1600×1000) and set `image: './projects/wanderlust.webp'` on that project.
+- `ground-tracker.webp`: Real-Time-Ground-Tracker repo running locally (Flask app, after ~6 telemetry polls)
+- `gharkakhana.webp`: GharKaKhana client running locally (sign-up section)
+- `wanderlust.webp`: live site at wander-lust-ryqx.onrender.com/listings
+
+To replace one, save a new image with the same name and update `imageSize` in `profile.ts`.
+
+## Social preview image
+`public/og.png` (1200×630) is rendered from `scripts/og-image.html`. To regenerate after editing it,
+open the HTML at 1200×630 in a browser and screenshot it (or use Playwright).
 
 ## Structure
 ```
 src/
-  data/profile.ts          content
-  components/              Nav, Button, Reveal, SectionHeader, CodeWindow, ProjectCard, BrandIcons
-  components/previews/     illustrated project previews
-  sections/                Hero, About, Experience, Projects, Skills, Achievements, Contact, Footer
-  hooks/useActiveSection   scroll-spy for the nav indicator
+  data/profile.ts           content
+  components/               Nav, Button, Reveal, SectionHeader, ProjectCard, BrandIcons,
+                            Terminal (desktop, lazy), CommandPalette + PaletteLoader (Ctrl/⌘ K, lazy),
+                            TelemetryDemo (lazy, loads near viewport)
+  sections/                 Hero, About, Experience, Projects, Skills, Achievements, Contact, Footer
+  hooks/                    useActiveSection, useNearViewport, useInViewport, useReducedMotion
+scripts/og-image.html       source for public/og.png
 ```
 
-## Deploy
-Static site — deploy `dist/` to Vercel, Netlify, GitHub Pages or Render. `base: './'` in `vite.config.ts`
-makes it work from any sub-path.
+## Single-file version
+`npx vite build -c vite.single.config.ts` writes one self-contained `dist-single/index.html`
+that opens by double-click (no server).

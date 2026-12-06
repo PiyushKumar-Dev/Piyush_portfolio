@@ -152,10 +152,13 @@ export const skills: SkillGroup[] = [
 
 export const csFundamentals = ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks']
 
+// Competitive programming numbers — edit here only; the hero, terminal and stats read from this.
+export const cp = { solved: 560, maxRating: 1714, codechefStars: 2 }
+
 export const codingStats = [
-  { value: 560, suffix: '+', label: 'LeetCode problems solved', platform: 'LeetCode', href: profile.links.leetcode },
-  { value: 1714, suffix: '', label: 'Max LeetCode contest rating', platform: 'LeetCode', href: profile.links.leetcode },
-  { value: 2, suffix: '★', label: 'CodeChef rating', platform: 'CodeChef', href: profile.links.codechef },
+  { value: cp.solved, suffix: '+', label: 'LeetCode problems solved', platform: 'LeetCode', href: profile.links.leetcode },
+  { value: cp.maxRating, suffix: '', label: 'Max LeetCode contest rating', platform: 'LeetCode', href: profile.links.leetcode },
+  { value: cp.codechefStars, suffix: '★', label: 'CodeChef rating', platform: 'CodeChef', href: profile.links.codechef },
 ] as const
 
 export const achievements = [
