@@ -1,18 +1,40 @@
-import { motion, type HTMLMotionProps } from 'motion/react'
+import { useEffect, useRef, useState, type HTMLAttributes } from 'react'
 
-type Props = HTMLMotionProps<'div'> & { delay?: number; y?: number }
+type Props = HTMLAttributes<HTMLDivElement>
 
-/** Fades + lifts children in once when they scroll into view. Honors reduced motion via MotionConfig. */
-export function Reveal({ delay = 0, y = 18, children, ...rest }: Props) {
+/**
+ * Fades + lifts children in once when they scroll into view.
+ * Plain IntersectionObserver + CSS (no animation library). Content is visible without JS,
+ * and the CSS reduced-motion rule turns the transition off.
+ */
+export function Reveal({ className = '', children, ...rest }: Props) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    // Already on screen at load → show immediately (no flash above the fold).
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      setShown(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-      {...rest}
-    >
+    <div ref={ref} data-reveal={shown ? 'in' : 'out'} className={`reveal ${className}`} {...rest}>
       {children}
-    </motion.div>
+    </div>
   )
 }

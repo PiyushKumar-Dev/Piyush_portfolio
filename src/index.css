@@ -100,3 +100,15 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+.reveal[data-reveal='out'] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal='out'] { opacity: 1; transform: none; }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 import { experience, profile, projects } from '../data/profile'
 
 type Line = { kind: 'cmd' | 'out'; text: ReactNode }

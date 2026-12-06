@@ -1,4 +1,3 @@
-import { MotionConfig } from 'motion/react'
 import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
@@ -8,11 +7,11 @@ import { Skills } from './sections/Skills'
 import { Achievements } from './sections/Achievements'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
-import { CommandPalette } from './components/CommandPalette'
+import { PaletteLoader } from './components/PaletteLoader'
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-sm focus:text-ink-950"
@@ -30,7 +29,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <CommandPalette />
-    </MotionConfig>
+      <PaletteLoader />
+    </>
   )
 }

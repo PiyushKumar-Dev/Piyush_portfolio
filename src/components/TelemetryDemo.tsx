@@ -5,7 +5,8 @@
  * Data here is simulated in the browser and sped up.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useInViewport } from '../hooks/useInViewport'
 import { ArrowRight, Check, Database, Map as MapIcon, Radio, ShieldCheck, Sparkles, Server, X } from 'lucide-react'
 
 type Packet = {
@@ -76,7 +77,7 @@ function makeGenerator() {
 export function TelemetryDemo() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '0px 0px -10% 0px' })
+  const inView = useInViewport(ref)
   const gen = useMemo(makeGenerator, [])
   const [log, setLog] = useState<Packet[]>(() => Array.from({ length: 6 }, () => gen()).reverse())
   const [stage, setStage] = useState(STAGES.length - 1)
