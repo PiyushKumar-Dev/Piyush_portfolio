@@ -50,116 +50,95 @@ export const experience = {
   stack: ['Python', 'Flask', 'SQLite', 'MBTiles', 'Leaflet.js', 'JavaScript', 'OpenStreetMap'],
 }
 
-export type PreviewKind = 'wanderlust' | 'gharkakhana' | 'uav' | 'tracker' | 'auth' | 'givepost'
-
 export type Project = {
   id: string
   title: string
-  tagline: string
-  description: string
-  features?: string[]
-  stack: string[]
+  label: string
+  problem: string
+  built: string[] // what I built — max 3, every line traceable to the repo
+  hardPart?: string
+  stack: string[] // max 5
   github?: string
   demo?: string
-  featured?: boolean
-  preview: PreviewKind
-  image?: string // optional real screenshot in /public/projects/ — replaces the illustrated preview
-  label?: string
-  badge?: string
+  demoNote?: string
+  image: string // real screenshot in /public/projects
+  imageSize: [number, number]
+  imageAlt: string
+  imageNote: string // where the screenshot came from
 }
 
 export const projects: Project[] = [
   {
+    id: 'ground-tracker',
+    title: 'Real-Time Ground Tracker',
+    label: 'ISRO internship',
+    problem:
+      'Track a ground vehicle live where there is no internet connection and third-party map APIs cannot be used.',
+    built: [
+      'Flask telemetry pipeline: simulator → cleaner → validator → coordinate converter, served as a /telemetry JSON endpoint.',
+      'Tile server that reads OpenStreetMap tiles for Bengaluru straight out of an MBTiles (SQLite) file.',
+      'Leaflet map that polls every 10 s, moves the vehicle marker and draws its trail.',
+    ],
+    hardPart:
+      'MBTiles stores tile rows in TMS order while Leaflet requests XYZ, so the tile route flips the row (y → 2^z − 1 − y). Positions arrive as degrees + decimal minutes and are converted to decimal degrees before plotting.',
+    stack: ['Python', 'Flask', 'SQLite / MBTiles', 'Leaflet.js', 'JavaScript'],
+    github: 'https://github.com/PiyushKumar-Dev/Real-Time-Ground-Tracker',
+    image: './projects/ground-tracker.webp',
+    imageSize: [1000, 625],
+    imageAlt: 'Ground Tracker running: offline map of east Bengaluru with the vehicle marker and a live telemetry panel',
+    imageNote: 'Screenshot of the repo running locally',
+  },
+  {
     id: 'wanderlust',
     title: 'Wanderlust',
-    tagline: 'Full-stack property rental marketplace',
-    description:
-      'A property rental marketplace where users list stays, browse listings and leave reviews — built on an MVC architecture and deployed on Render.',
-    features: [
-      'Full CRUD for listings and reviews, modelled in MongoDB with Mongoose',
-      'Passport.js local auth — sign up, log in, log out, return to the page you came from',
-      'Route-level authorization: only owners edit/delete listings, only authors delete reviews',
-      'Joi request validation and centralized async error handling',
-      'Ratings from 1–5; deleting a listing cascades to its reviews',
+    label: 'Full-stack · Live',
+    problem:
+      'A rental marketplace where anyone can browse stays, but only the right user can change a listing or a review.',
+    built: [
+      'Express + MongoDB (Mongoose) app in MVC — routes, middleware, controllers, models — with full CRUD for listings and reviews.',
+      'Passport.js sign-up, login and logout that returns you to the page you came from.',
+      'Joi validation on every write, and one async error handler for the whole app.',
     ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Passport.js', 'Joi', 'EJS'],
+    hardPart:
+      'Authorization lives in middleware, not the UI: isOwner guards listing edits and deletes, isReviewAuthor guards review deletes, and a Mongoose post-hook removes a listing’s reviews when the listing is deleted.',
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'Passport.js', 'Joi'],
     github: 'https://github.com/PiyushKumar-Dev/WanderLust',
     demo: 'https://wander-lust-ryqx.onrender.com/listings',
-    featured: true,
-    preview: 'wanderlust',
-    label: 'Full-stack',
-    badge: 'Live',
+    demoNote: 'Free hosting — first load can take ~20 s',
+    image: './projects/wanderlust.webp',
+    imageSize: [800, 290],
+    imageAlt: 'Wanderlust listings page on the live Render deployment',
+    imageNote: 'Screenshot of the live site',
   },
   {
     id: 'gharkakhana',
     title: 'GharKaKhana',
-    tagline: 'Hyperlocal home-cooked food marketplace',
-    description:
-      'Connects customers with nearby home cooks — a React landing experience on top of an Express + MongoDB REST API, with an admin dashboard for the team.',
-    features: [
-      'Separate customer and cook onboarding flows backed by REST endpoints',
-      'Customer and Cook schemas in MongoDB with server-side required-field checks',
-      'Weekly / monthly subscription pricing and a food-safety trust section',
-      'PIN-gated admin dashboard with platform stats and filterable registration tables',
-      'Floating WhatsApp support widget and toast feedback on actions',
+    label: 'MERN · MVP',
+    problem: 'Connect people who want home-cooked meals with home cooks nearby, starting with signing both sides up.',
+    built: [
+      'React (Vite) site with separate customer and cook sign-up flows, using React Router and Axios.',
+      'Express REST API with Customer and Cook schemas in MongoDB; required fields are checked on the server (400 on missing data).',
+      'Admin view with sign-up counts per plan and tabbed customer / cook tables (MVP: gated by a client-side PIN).',
     ],
-    stack: ['React', 'Vite', 'React Router', 'Axios', 'Node.js', 'Express.js', 'MongoDB'],
+    stack: ['React', 'Vite', 'Node.js', 'Express.js', 'MongoDB'],
     github: 'https://github.com/PiyushKumar-Dev/GharKaKhana',
-    featured: true,
-    preview: 'gharkakhana',
-    label: 'MERN',
-  },
-  {
-    id: 'uav',
-    title: 'Autonomous UAV Landing',
-    tagline: 'Safe landing in GPS-denied environments',
-    description:
-      'A 4-member team project: a RISC-V heterogeneous SoC with a custom hardware accelerator that lets a UAV find and land on a safe site without GPS. I built the ML hazard-filtering module.',
-    features: [
-      'Random Forest classifier flags unsafe regions — water, grass, glass — from RGB and depth-map data',
-      'Feeds safe-region candidates to the RTL back-projection and scoring pipeline',
-      'Pipeline produces real-time 2-D / 3-D landing coordinates',
-      'Won 2nd prize at a project exhibition',
-    ],
-    stack: ['Python', 'Random Forest', 'RISC-V', 'RTL / FPGA'],
-    featured: true,
-    preview: 'uav',
-    label: 'ML + Hardware',
-    badge: '2nd Prize',
-  },
-  {
-    id: 'ground-tracker',
-    title: 'Real-Time Ground Tracker',
-    tagline: 'Offline vehicle tracking',
-    description:
-      'The ISRO tracking system: telemetry simulator → cleaner → validator → coordinate converter, plus an XYZ→TMS tile route over MBTiles and a Leaflet map polling every 10 s.',
-    stack: ['Python', 'Flask', 'SQLite', 'MBTiles', 'Leaflet.js'],
-    github: 'https://github.com/PiyushKumar-Dev/Real-Time-Ground-Tracker',
-    preview: 'tracker',
-    label: 'ISRO',
-  },
-  {
-    id: 'auth-platform',
-    title: 'Auth Platform',
-    tagline: 'Modern authentication',
-    description:
-      'Authentication platform featuring passwordless login, WebAuthn/passkeys, TOTP, JWT refresh tokens and risk-based authentication.',
-    stack: ['JavaScript', 'Node.js', 'WebAuthn', 'TOTP', 'JWT'],
-    preview: 'auth',
-    label: 'Security',
-  },
-  {
-    id: 'givepost',
-    title: 'GivePost',
-    tagline: 'RESTful CRUD app',
-    description:
-      'Create, read, update and delete posts through RESTful Express routes (GET/POST/PATCH/DELETE) with method override and EJS views.',
-    stack: ['Node.js', 'Express.js', 'EJS', 'REST'],
-    github: 'https://github.com/PiyushKumar-Dev/GivePost',
-    preview: 'givepost',
-    label: 'CRUD',
+    image: './projects/gharkakhana.webp',
+    imageSize: [1200, 750],
+    imageAlt: 'GharKaKhana sign-up section with the customer / cook toggle',
+    imageNote: 'Screenshot of the repo running locally',
   },
 ]
+
+// Team project without public code: shown as a short entry, not a full card.
+export const teamProject = {
+  title: 'Autonomous UAV Landing in GPS-Denied Environments',
+  award: '2nd Prize, Project Exhibition',
+  summary:
+    'A 4-member project: a RISC-V SoC with a custom hardware accelerator that lets a UAV find a safe landing site without GPS.',
+  myPart:
+    'The ML hazard filter — a Random Forest classifier that flags unsafe regions (water, grass, glass) from RGB and depth-map data and passes safe candidates to the RTL scoring pipeline.',
+  stack: ['Python', 'Random Forest', 'RISC-V', 'RTL / FPGA'],
+}
 
 export type SkillGroup = { title: string; icon: 'code' | 'server' | 'layout' | 'database'; items: string[] }
 
