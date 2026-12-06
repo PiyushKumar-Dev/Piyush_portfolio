@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { profile, projects } from '../data/profile'
 import { FeaturedProjectCard, ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
-import { Accent, SectionHeader } from '../components/SectionHeader'
+import { SectionHeader } from '../components/SectionHeader'
 
 export function Projects() {
   const featured = projects.filter((p) => p.featured)
@@ -13,14 +13,8 @@ export function Projects() {
       <div className="container-x">
         <SectionHeader
           id="projects-title"
-          index="02"
-          eyebrow="Selected work"
-          title={
-            <>
-              Things I've <Accent>designed &amp; built.</Accent>
-            </>
-          }
-          intro="Full-stack products, real-time systems and applied ML. Features below are taken from each project's actual code."
+          title="Projects"
+          intro="Features listed here are taken from each project's code."
         />
 
         <div className="space-y-6">

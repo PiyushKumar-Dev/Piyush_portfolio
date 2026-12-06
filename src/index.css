@@ -19,7 +19,7 @@
 
   --color-paper: #ededea;
   --color-mute: #a1a1a6;
-  --color-faint: #6b6b72;
+  --color-faint: #8a8a91; /* 5.84:1 on ink-950, 5.5:1 on cards (WCAG AA) */
 
   --color-lime: #d4f56a;
   --color-lime-dim: #a9c94a;
@@ -76,25 +76,8 @@
     border-color: rgb(255 255 255 / 0.08);
     background: rgb(255 255 255 / 0.02);
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-  }
-  .noise {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-  }
 }
 
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(4%, 3%, 0) scale(1.08); }
-}
 @keyframes blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -106,7 +89,6 @@
 @keyframes dash {
   to { stroke-dashoffset: 0; }
 }
-.animate-drift { animation: drift 18s ease-in-out infinite; }
 .animate-blink { animation: blink 1.1s steps(1) infinite; }
 .animate-ping-soft { animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 

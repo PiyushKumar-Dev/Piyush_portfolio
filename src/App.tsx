@@ -9,7 +9,6 @@ import { Achievements } from './sections/Achievements'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
 import { CommandPalette } from './components/CommandPalette'
-import { StatusBar } from './components/StatusBar'
 
 export default function App() {
   return (
@@ -23,28 +22,15 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Divider />
-        <Experience />
-        <Divider />
-        <Projects />
-        <Divider />
         <About />
-        <Divider />
+        <Experience />
+        <Projects />
         <Skills />
-        <Divider />
         <Achievements />
-        <Divider />
         <Contact />
       </main>
       <Footer />
-      <StatusBar />
       <CommandPalette />
     </MotionConfig>
   )
 }
-
-const Divider = () => (
-  <div aria-hidden className="container-x">
-    <div className="h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-  </div>
-)

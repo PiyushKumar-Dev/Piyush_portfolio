@@ -5,7 +5,7 @@ import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.06]">
-      <div className="container-x flex flex-col items-start justify-between gap-6 py-10 sm:flex-row lg:pb-16 sm:items-center">
+      <div className="container-x flex flex-col items-start justify-between gap-6 py-10 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm text-paper">
             {profile.name} <span className="text-faint">— Software Developer</span>

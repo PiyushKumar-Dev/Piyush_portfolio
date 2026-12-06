@@ -180,7 +180,7 @@ export function Terminal() {
         role="log"
         aria-label="Interactive terminal"
       >
-        <p className="text-faint">Welcome. Type `help` to explore, or use ⌘K.</p>
+        <p className="text-faint">Welcome. Type `help` to explore (Ctrl/⌘ K opens quick navigation).</p>
         {lines.map((l, i) =>
           l.kind === 'cmd' ? (
             <p key={i} className="mt-2 text-paper">

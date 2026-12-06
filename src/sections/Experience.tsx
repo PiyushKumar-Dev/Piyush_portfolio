@@ -1,42 +1,39 @@
-import { ArrowUpRight, Calendar, MapPin, Satellite } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { ArrowUpRight, Calendar, Check, MapPin, Satellite } from 'lucide-react'
 import { experience as e } from '../data/profile'
 import { GitHubIcon } from '../components/BrandIcons'
 import { Reveal } from '../components/Reveal'
-import { Accent, SectionHeader } from '../components/SectionHeader'
-import { TelemetryDemo } from '../components/TelemetryDemo'
+import { SectionHeader } from '../components/SectionHeader'
+import { useNearViewport } from '../hooks/useNearViewport'
+
+// The live pipeline demo is the heaviest component: load it only when the reader gets close.
+const TelemetryDemo = lazy(() => import('../components/TelemetryDemo').then((m) => ({ default: m.TelemetryDemo })))
 
 export function Experience() {
+  const [demoRef, near] = useNearViewport<HTMLDivElement>('600px')
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(212,245,106,0.05),transparent)]" />
+    <section id="experience" aria-labelledby="experience-title" className="relative py-20 sm:py-24">
       <div className="container-x">
         <SectionHeader
           id="experience-title"
-          index="01"
-          eyebrow="Experience"
-          title={
-            <>
-              Real-time systems, <Accent>built at ISRO.</Accent>
-            </>
-          }
-          intro="An end-to-end vehicle tracking pipeline that runs with no internet and no third-party map APIs — designed and built by me as the sole intern."
+          title="Experience"
+          intro="An end-to-end vehicle tracking pipeline that runs with no internet and no third-party map APIs."
         />
 
         <Reveal>
           <article className="surface relative overflow-hidden rounded-3xl">
             {/* Header */}
-            <div className="grid gap-8 border-b border-white/[0.06] p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
+            <div className="grid gap-6 border-b border-white/[0.06] p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
               <div className="flex gap-5">
-                <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl border border-lime/30 bg-lime/[0.06] text-lime">
-                  <Satellite size={24} strokeWidth={1.5} aria-hidden />
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-lime/30 bg-lime/[0.06] text-lime sm:size-14">
+                  <Satellite size={22} strokeWidth={1.5} aria-hidden />
                 </span>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">{e.org}</p>
-                  <h3 className="mt-1.5 text-2xl font-medium tracking-[-0.02em] text-paper sm:text-3xl">{e.role}</h3>
+                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-paper sm:text-3xl">{e.role}</h3>
                   <p className="mt-1.5 text-[15px] text-mute">
-                    {e.unit} · {e.group}
+                    {e.org} · {e.unit} · {e.group}
                   </p>
-                  <p className="mt-1 font-serif text-lg italic text-paper/70">{e.team}</p>
+                  <p className="mt-1 text-[14px] text-faint">Project: {e.team}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-start gap-2 lg:flex-col lg:items-end">
@@ -59,36 +56,33 @@ export function Experience() {
             </div>
 
             {/* Facts */}
-            <dl className="grid grid-cols-2 border-b border-white/[0.06] md:grid-cols-4">
+            <dl className="grid grid-cols-3 border-b border-white/[0.06]">
               {e.facts.map((f, i) => (
-                <div
-                  key={f.k}
-                  className={`px-6 py-5 sm:px-10 ${i % 2 ? 'border-l border-white/[0.06]' : ''} ${i >= 2 ? 'border-t border-white/[0.06] md:border-t-0' : ''} ${i === 2 ? 'md:border-l' : ''}`}
-                >
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">{f.k}</dt>
-                  <dd className="mt-1.5 text-lg font-medium tracking-tight text-paper">{f.v}</dd>
+                <div key={f.k} className={`px-4 py-5 sm:px-10 ${i ? 'border-l border-white/[0.06]' : ''}`}>
+                  <dt className="text-[11px] text-faint sm:text-xs">{f.k}</dt>
+                  <dd className="mt-1 text-[15px] font-medium tracking-tight text-paper sm:text-lg">{f.v}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="p-6 sm:p-10">
-              <p className="max-w-3xl text-pretty text-[17px] leading-relaxed text-mute">{e.summary}</p>
-
-              <div className="mt-10">
-                <TelemetryDemo />
-              </div>
-
-              <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.06] md:grid-cols-2">
-                {e.highlights.map((h, i) => (
-                  <li key={h.title} className="bg-ink-950 p-6">
-                    <p className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-lime">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="font-medium text-paper">{h.title}</span>
-                    </p>
-                    <p className="mt-2.5 text-[14.5px] leading-relaxed text-mute">{h.body}</p>
+              <ul className="max-w-3xl space-y-3.5">
+                {e.bullets.map((b) => (
+                  <li key={b} className="flex gap-3 text-[15.5px] leading-relaxed text-mute">
+                    <Check size={16} className="mt-1 shrink-0 text-lime/80" aria-hidden />
+                    <span>{b}</span>
                   </li>
                 ))}
-              </ol>
+              </ul>
+
+              <div ref={demoRef} className="mt-10 min-h-[420px]">
+                <p className="mb-3 text-sm text-faint">How the pipeline works — a live re-enactment:</p>
+                {near && (
+                  <Suspense fallback={null}>
+                    <TelemetryDemo />
+                  </Suspense>
+                )}
+              </div>
 
               <ul className="mt-8 flex flex-wrap gap-2" aria-label="Technologies used">
                 {e.stack.map((t) => (

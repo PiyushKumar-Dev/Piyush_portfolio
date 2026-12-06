@@ -173,12 +173,10 @@ export function TelemetryDemo() {
             </span>
           </div>
           <ul className="h-[264px] overflow-hidden px-4 py-3 font-mono text-[11px] leading-[1.55]" aria-live="off">
-            {log.slice(0, 9).map((p, i) => (
+            {log.slice(0, 9).map((p) => (
               <li
                 key={p.id}
-                className={`grid grid-cols-[4.2rem_1fr] gap-x-3 py-1 transition-opacity duration-500 sm:grid-cols-[4.2rem_minmax(0,1fr)_auto] ${
-                  i === 0 ? 'opacity-100' : 'opacity-70'
-                }`}
+                className="grid grid-cols-[4.2rem_1fr] gap-x-3 py-1 sm:grid-cols-[4.2rem_minmax(0,1fr)_auto]"
               >
                 <span className="text-faint">{p.time}</span>
                 <span className="truncate text-paper/80">

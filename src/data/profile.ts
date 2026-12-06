@@ -7,11 +7,11 @@ export const profile = {
   roles: ['Software Engineer', 'Full-Stack Developer', 'Problem Solver'],
   location: 'Bengaluru, India',
   availability: 'Open to Software Engineering Opportunities',
-  headline: 'Building ideas into software.',
-  subheading:
-    "I'm Piyush Kumar, a software developer passionate about solving problems, building full-stack applications, and exploring technology.",
-  summary:
-    'Software engineering undergraduate with strong foundations in data structures, algorithms and object-oriented programming. Hands-on experience building backend systems and full-stack applications — including a real-time telemetry-parsing and offline mapping system built at ISRO.',
+  role: 'Software Engineer',
+  // One concrete sentence for the hero — no slogans.
+  intro:
+    'I build full-stack and real-time systems. As the sole intern on the project at ISRO, I built a vehicle tracking system that decodes live telemetry and maps it with no internet connection.',
+  context: 'B.E. Electronics (VLSI Design & Technology) · Bangalore Institute of Technology · Class of 2027',
   email: 'piyushshrivastav646p@gmail.com',
   resumeUrl: './resume.pdf',
   links: {
@@ -37,31 +37,15 @@ export const experience = {
   team: 'Vehicle Tracking System GUI',
   period: 'Jul 2026 – Aug 2026',
   repo: 'https://github.com/PiyushKumar-Dev/Real-Time-Ground-Tracker',
-  summary:
-    'As the sole intern on the project, I independently designed and built the software architecture for an end-to-end real-time vehicle tracking system — telemetry decoding, a map-serving backend and a live frontend, integrated into one working pipeline.',
-  highlights: [
-    {
-      title: 'Telemetry parser',
-      body: 'Extracts timestamp, latitude, longitude and altitude from telemetry strings arriving every 10 seconds, with a data generator to simulate live feeds during development.',
-    },
-    {
-      title: 'Validation & error handling',
-      body: 'Detects and rejects malformed packets (e.g. non-numeric values in numeric fields); debugged and refined against real-world data to keep the pipeline reliable on corrupted input.',
-    },
-    {
-      title: 'Offline map server',
-      body: 'Flask backend serving map tiles from SQLite/MBTiles with a Leaflet.js frontend for Bengaluru at zoom levels 10–19 — no internet connectivity required.',
-    },
-    {
-      title: 'End-to-end integration',
-      body: 'Integrated and validated the full system end to end with real vehicle data.',
-    },
+  bullets: [
+    'Wrote the telemetry parser (timestamp, latitude, longitude, altitude from strings arriving every 10 s) plus a data generator to simulate live feeds.',
+    'Added validation that rejects malformed packets (e.g. non-numeric values in numeric fields), then refined it against real data to keep the pipeline reliable on corrupted input.',
+    'Built an offline map server (Flask + SQLite/MBTiles) and a Leaflet.js frontend for Bengaluru at zoom 10–19, validated end to end with real vehicles.',
   ],
   facts: [
     { k: 'Role', v: 'Sole intern' },
     { k: 'Telemetry rate', v: '1 packet / 10 s' },
     { k: 'Map zoom', v: 'Levels 10–19' },
-    { k: 'Internet', v: 'Not required' },
   ],
   stack: ['Python', 'Flask', 'SQLite', 'MBTiles', 'Leaflet.js', 'JavaScript', 'OpenStreetMap'],
 }
@@ -177,19 +161,17 @@ export const projects: Project[] = [
   },
 ]
 
-export type SkillGroup = { title: string; icon: 'code' | 'server' | 'layout' | 'database' | 'cpu' | 'shield' | 'git' | 'brain' | 'boxes'; items: string[] }
+export type SkillGroup = { title: string; icon: 'code' | 'server' | 'layout' | 'database'; items: string[] }
 
+// Only skills with evidence in a repo, the internship or competitive programming.
 export const skills: SkillGroup[] = [
-  { title: 'Languages', icon: 'code', items: ['C++', 'C', 'Python', 'JavaScript', 'SQL'] },
-  { title: 'Backend & APIs', icon: 'server', items: ['Node.js', 'Express.js', 'Flask', 'REST APIs', 'API Design'] },
-  { title: 'Frontend', icon: 'layout', items: ['React', 'HTML', 'CSS', 'EJS', 'Tailwind CSS'] },
-  { title: 'Databases', icon: 'database', items: ['MongoDB', 'PostgreSQL', 'SQLite', 'MBTiles'] },
-  { title: 'Core CS', icon: 'cpu', items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'] },
-  { title: 'Testing & Security', icon: 'shield', items: ['Postman', 'API Testing', 'Automated Testing', 'Authentication', 'Authorization', 'Input Validation'] },
-  { title: 'DevOps & Tools', icon: 'git', items: ['Docker', 'GitHub Actions', 'CI/CD', 'Git', 'GitHub', 'Linux', 'VS Code'] },
-  { title: 'Software Engineering', icon: 'boxes', items: ['Software Design', 'System Integration', 'Debugging', 'Error Handling'] },
-  { title: 'AI / ML', icon: 'brain', items: ['AI/ML fundamentals', 'Random Forest classification'] },
+  { title: 'Languages', icon: 'code', items: ['C++', 'JavaScript', 'Python', 'SQL', 'C'] },
+  { title: 'Backend', icon: 'server', items: ['Node.js', 'Express.js', 'Flask', 'REST APIs', 'Passport.js', 'Joi'] },
+  { title: 'Frontend', icon: 'layout', items: ['React', 'HTML & CSS', 'EJS', 'Tailwind CSS', 'Leaflet.js'] },
+  { title: 'Data & Tools', icon: 'database', items: ['MongoDB / Mongoose', 'PostgreSQL', 'SQLite', 'Git & GitHub', 'Postman', 'Docker'] },
 ]
+
+export const csFundamentals = ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks']
 
 export const codingStats = [
   { value: 560, suffix: '+', label: 'LeetCode problems solved', platform: 'LeetCode', href: profile.links.leetcode },
@@ -198,19 +180,6 @@ export const codingStats = [
 ] as const
 
 export const achievements = [
-  {
-    title: 'Software Engineering Intern — ISRO',
-    detail: 'U R Rao Satellite Centre, Communication Systems Group · Jul – Aug 2026',
-    tag: 'Experience',
-  },
-  {
-    title: '2nd Prize — Project Exhibition',
-    detail: 'Autonomous UAV Landing in GPS-Denied Environments',
-    tag: 'Award',
-  },
-  {
-    title: 'Oracle Cloud Infrastructure — AI/ML Foundations',
-    detail: 'Oracle University',
-    tag: 'Certification',
-  },
+  { title: '2nd Prize, Project Exhibition', detail: 'Autonomous UAV Landing in GPS-Denied Environments' },
+  { title: 'Oracle Cloud Infrastructure AI/ML Foundations', detail: 'Oracle University certification' },
 ] as const
