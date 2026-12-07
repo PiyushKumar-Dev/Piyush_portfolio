@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
@@ -10,6 +11,13 @@ import { Footer } from './sections/Footer'
 import { PaletteLoader } from './components/PaletteLoader'
 
 export default function App() {
+  // The page renders client-side, so the browser's own jump to a #section link on first load
+  // happens before the section exists. Re-apply it once React has rendered.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+
   return (
     <>
       <a

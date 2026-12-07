@@ -75,7 +75,8 @@ export function Experience() {
                 ))}
               </ul>
 
-              <div ref={demoRef} className="mt-10 min-h-[420px]">
+              {/* Reserve the demo's real height (measured at 375–1440 px) so lazy-loading it never shifts the page */}
+              <div ref={demoRef} className="mt-10 min-h-[1130px] sm:min-h-[990px] lg:min-h-[540px]">
                 <p className="mb-3 text-sm text-faint">How the pipeline works — a live re-enactment:</p>
                 {near && (
                   <Suspense fallback={null}>
