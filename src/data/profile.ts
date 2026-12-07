@@ -18,6 +18,8 @@ export const profile = {
   context: 'B.E. Electronics (VLSI Design & Technology) · Bangalore Institute of Technology · Class of 2027',
   email: 'piyushshrivastav646p@gmail.com',
   resumeUrl: './resume.pdf',
+  // Contact form delivery (FormSubmit: no account; the first submission sends you an activation email).
+  contactFormEndpoint: 'https://formsubmit.co/ajax/piyushshrivastav646p@gmail.com',
   links: {
     github: 'https://github.com/PiyushKumar-Dev',
     linkedin: 'https://www.linkedin.com/in/piyush-kumar-70073b204',

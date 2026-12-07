@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownToLine, AtSign, Briefcase, CornerDownLeft, FolderGit2, Globe, Hash, Search } from 'lucide-react'
+import { ArrowDownToLine, AtSign, Briefcase, CornerDownLeft, FileText, FolderGit2, Globe, Hash, Search } from 'lucide-react'
 import { profile, projects } from '../data/profile'
 
 type Item = { id: string; label: string; hint: string; group: string; Icon: typeof Search; run: () => void }
@@ -34,6 +34,7 @@ export function CommandPalette({ initiallyOpen = false }: { initiallyOpen?: bool
           ? [{ id: `g-${p.id}`, label: `${p.title} — source`, hint: 'github', group: 'Projects', Icon: FolderGit2, run: () => ext(p.github!) }]
           : []),
       ]),
+      { id: 'resume-view', label: 'View résumé', hint: 'opens here', group: 'Actions', Icon: FileText, run: () => (window.location.hash = '#resume') },
       { id: 'resume', label: 'Download résumé', hint: 'PDF', group: 'Actions', Icon: ArrowDownToLine, run: () => ext(profile.resumeUrl) },
       {
         id: 'email',

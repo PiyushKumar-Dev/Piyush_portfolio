@@ -51,8 +51,8 @@ function run(cmd: string): { lines: Line[]; clear?: boolean } {
       go('contact')
       return { lines: [out(profile.email)] }
     case 'resume':
-      open(profile.resumeUrl)
-      return { lines: [out('opening resume.pdf …')] }
+      window.location.hash = '#resume'
+      return { lines: [out('opening résumé …')] }
     case 'github':
       open(profile.links.github)
       return { lines: [out('opening github …')] }

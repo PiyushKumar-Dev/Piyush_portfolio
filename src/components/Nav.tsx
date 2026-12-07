@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownToLine, Menu, X } from 'lucide-react'
+import { FileText, Menu, X } from 'lucide-react'
+import { RESUME_HASH } from './ResumeLoader'
 import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 
@@ -73,11 +74,10 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <a
-              href={profile.resumeUrl}
-              download="Piyush-Kumar-Resume.pdf"
+              href={RESUME_HASH}
               className="hidden h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] font-medium text-paper transition-colors hover:border-lime/40 hover:text-lime sm:inline-flex"
             >
-              <ArrowDownToLine size={14} aria-hidden />
+              <FileText size={14} aria-hidden />
               Résumé
             </a>
             <button
@@ -110,11 +110,11 @@ export function Nav() {
             ))}
             <li className="pt-8">
               <a
-                href={profile.resumeUrl}
-                download="Piyush-Kumar-Resume.pdf"
+                href={RESUME_HASH}
+                onClick={() => setOpen(false)}
                 className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime text-sm font-medium text-ink-950"
               >
-                <ArrowDownToLine size={15} aria-hidden /> Download Résumé
+                <FileText size={15} aria-hidden /> View Résumé
               </a>
             </li>
           </ul>

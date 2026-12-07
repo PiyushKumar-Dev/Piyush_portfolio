@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight, FileText, MapPin } from 'lucide-react'
+import { RESUME_HASH } from '../components/ResumeLoader'
 import { cp, profile } from '../data/profile'
 import { Button } from '../components/Button'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
@@ -66,13 +67,8 @@ export function Hero() {
             <Button href="#projects" iconRight={<ArrowRight size={15} aria-hidden />}>
               View Projects
             </Button>
-            <Button
-              href={profile.resumeUrl}
-              download="Piyush-Kumar-Resume.pdf"
-              variant="secondary"
-              icon={<ArrowDownToLine size={15} aria-hidden />}
-            >
-              Download Resume
+            <Button href={RESUME_HASH} variant="secondary" icon={<FileText size={15} aria-hidden />}>
+              View Résumé
             </Button>
             <div className="ml-1 flex items-center gap-1">
               <a
