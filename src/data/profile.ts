@@ -20,7 +20,7 @@ export const profile = {
   resumeUrl: './resume.pdf',
   // Contact form delivery via Web3Forms (https://web3forms.com). The access key is public-safe:
   // it can only send messages to the email address it was created for.
-  web3formsKey: 'ccc54fb4-9adf-4026-9319-05bb36d14b48',
+  web3formsKey: '39b8f2a5-e84b-464a-bee7-f3591282e4e4',
   links: {
     github: 'https://github.com/PiyushKumar-Dev',
     linkedin: 'https://www.linkedin.com/in/piyush-kumar-70073b204',
