@@ -20,8 +20,8 @@ still works but prints a warning.
 - Résumé: `public/resume.pdf`. After replacing it, run `scripts/render-resume.sh` to refresh the
   on-site preview images in `src/assets/resume/` (needs poppler `pdftoppm` + Python Pillow).
   Any link to `#resume` opens the in-page viewer; `yoursite/#resume` can be shared directly.
-- Contact form: posts to FormSubmit (`contactFormEndpoint` in `profile.ts`). The first message
-  sends an activation email to that address; click "Activate" once and later messages arrive normally.
+- Contact form: posts to Web3Forms using `web3formsKey` in `profile.ts` (create a free key for your
+  email at web3forms.com). The key is safe to commit: it can only send to that one inbox.
 - Project screenshots: `src/assets/projects/*.webp` (imported, so every build includes them) (real screenshots — see below)
 
 ## Project screenshots

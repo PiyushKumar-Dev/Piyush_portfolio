@@ -18,8 +18,9 @@ export const profile = {
   context: 'B.E. Electronics (VLSI Design & Technology) · Bangalore Institute of Technology · Class of 2027',
   email: 'piyushshrivastav646p@gmail.com',
   resumeUrl: './resume.pdf',
-  // Contact form delivery (FormSubmit: no account; the first submission sends you an activation email).
-  contactFormEndpoint: 'https://formsubmit.co/ajax/piyushshrivastav646p@gmail.com',
+  // Contact form delivery via Web3Forms (https://web3forms.com). The access key is public-safe:
+  // it can only send messages to the email address it was created for.
+  web3formsKey: 'ccc54fb4-9adf-4026-9319-05bb36d14b48',
   links: {
     github: 'https://github.com/PiyushKumar-Dev',
     linkedin: 'https://www.linkedin.com/in/piyush-kumar-70073b204',

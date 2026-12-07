@@ -35,31 +35,35 @@ export function Contact() {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (String(data.get('_honey') || '')) return // bot filled the hidden field
+    if (data.get('botcheck')) return // hidden field: only bots fill it
+    if (!profile.web3formsKey) {
+      setStatus({ kind: 'error', text: 'The contact form is not set up yet.' })
+      return
+    }
     const name = String(data.get('name') || '').trim()
     setStatus({ kind: 'sending' })
     try {
-      const res = await fetch(profile.contactFormEndpoint, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: profile.web3formsKey,
+          subject: `Portfolio message from ${name || 'a visitor'}`,
+          from_name: 'Portfolio contact form',
           name,
-          email: String(data.get('email') || '').trim(),
+          email: String(data.get('email') || '').trim(), // Web3Forms sets this as Reply-To
           message: String(data.get('message') || '').trim(),
-          _subject: `Portfolio message from ${name || 'a visitor'}`,
-          _template: 'table',
-          _captcha: 'false',
         }),
       })
-      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
-      if (res.ok && String(json.success) === 'true') {
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string }
+      if (res.ok && json.success) {
         setStatus({ kind: 'sent' })
         form.reset()
       } else {
-        setStatus({ kind: 'error', text: 'The message could not be sent right now.' })
+        setStatus({ kind: 'error', text: 'The message could not be sent.' })
       }
     } catch {
-      setStatus({ kind: 'error', text: 'Network error — the message was not sent.' })
+      setStatus({ kind: 'error', text: 'The message service is temporarily unavailable.' })
     }
   }
 
@@ -138,7 +142,7 @@ export function Contact() {
                 <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${field} resize-y`} />
               </label>
               {/* Honeypot: hidden from people, filled by bots */}
-              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm" role="status" aria-live="polite">
